@@ -6,7 +6,10 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
 from redis import Redis
 
 app = Flask(__name__)
-redis = Redis(host=os.getenv("REDIS_HOST", "redis"), port=6379)
+redis = Redis(
+    host=os.getenv("REDIS_HOST", "redis"),
+    port=int(os.getenv("REDIS_PORT", "6379")),
+)
 visits_total = Counter("app_visitas_total", "Total de visitas na pagina inicial")
 
 
