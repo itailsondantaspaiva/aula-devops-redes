@@ -1,0 +1,12 @@
+{
+  "name": "Aula DevOps - Redes de Computadores",
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+  "forwardPorts": [8080, 8081, 8000, 9090],
+  "portsAttributes": {
+    "8080": { "label": "Pratica 1A - nginx" },
+    "8081": { "label": "Pratica 1B - meu-site" },
+    "8000": { "label": "Pratica 2 - web" },
+    "9090": { "label": "Pratica 3 - Prometheus" }
+  },
+  "postCreateCommand": "docker --version && docker compose version"
+}

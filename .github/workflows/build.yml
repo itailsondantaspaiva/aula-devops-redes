@@ -1,0 +1,24 @@
+name: build-e-teste
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixa o codigo
+        uses: actions/checkout@v4
+
+      - name: Sobe os servicos
+        run: docker compose -f 02-servicos-conversando/compose.yaml up -d --build
+
+      - name: Testa se a aplicacao responde
+        run: |
+          sleep 5
+          curl --fail http://localhost:8000
+
+      - name: Derruba os servicos
+        if: always()
+        run: docker compose -f 02-servicos-conversando/compose.yaml down
